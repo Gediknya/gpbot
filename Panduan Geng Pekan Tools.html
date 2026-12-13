@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Geng Pekan Tools</title>
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#12302d;--mute:#5b7370;--line:#d6e4e1;--acc:#0f8f82;--acc2:#0b4f4a;--pro:#b45309;--probg:#fef3c7;--free:#047857;--freebg:#d1fae5;--code:#0b1f1d;--codeink:#c9f2ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a19;--card:#132927;--ink:#e3f2ef;--mute:#8fb0ab;--line:#24433f;--acc:#2dd4bf;--acc2:#0b4f4a;--pro:#fcd34d;--probg:#3b2a07;--free:#6ee7b7;--freebg:#0b3a2c;--code:#061211;--codeink:#b7efe6}}
+:root[data-theme=light]{--bg:#f4f8f7;--card:#fff;--ink:#12302d;--mute:#5b7370;--line:#d6e4e1;--acc:#0f8f82;--pro:#b45309;--probg:#fef3c7;--free:#047857;--freebg:#d1fae5;--code:#0b1f1d;--codeink:#c9f2ec}
+:root[data-theme=dark]{--bg:#0c1a19;--card:#132927;--ink:#e3f2ef;--mute:#8fb0ab;--line:#24433f;--acc:#2dd4bf;--pro:#fcd34d;--probg:#3b2a07;--free:#6ee7b7;--freebg:#0b3a2c;--code:#061211;--codeink:#b7efe6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0b4f4a,#14b8a6);color:#fff;padding:28px 16px 34px}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+header h1{margin:0 0 4px;font-size:clamp(22px,5vw,32px)}
+header p{margin:0;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .w{display:flex;gap:4px;padding:8px 16px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px}
+nav a:hover{background:var(--freebg)}
+nav button{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+section{padding:26px 0 4px}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;user-select:all}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:600 15px system-ui;cursor:pointer;background:var(--acc);color:#04201c;text-decoration:none}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}
+.note{border-left:4px solid var(--acc);background:var(--freebg);color:var(--ink);padding:10px 12px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.warn{border-left-color:#dc2626;background:rgba(220,38,38,.1)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#04201c;border-color:var(--acc);font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:1px;white-space:nowrap}
+.f{background:var(--freebg);color:var(--free)}.p{background:var(--probg);color:var(--pro)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td small{display:block;color:var(--mute);font-size:13px}
+.grp td{background:var(--bg);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.filter{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.filter button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Geng Pekan Tools</h1><p>Cara pasang bookmarklet dan senarai fungsi Percuma vs Pro</p></div></header>
+<nav><div class="w"><a href="#pasang">Pasang</a><a href="#guna">Guna</a><a href="#fungsi">Percuma vs Pro</a><a href="#kemaskini">Kemaskini</a><a href="#masalah">Masalah</a><button id="tm" type="button">Tema</button></div></nav>
+
+<main class="w">
+
+<section id="pasang">
+<h2>1. Pasang bookmarklet</h2>
+<p>Bookmarklet ialah penanda buku (bookmark) yang menjalankan kod, bukan membuka laman. Anda hanya perlu pasang sekali.</p>
+
+<div class="card">
+<b>Kod bookmarklet</b>
+<div class="code" id="bmCode"></div>
+<div class="row">
+<button class="btn" id="cp" type="button">Salin kod</button>
+<a class="btn alt" id="drag" href="#" title="Seret ke bar penanda buku">Geng Pekan Tools</a>
+</div>
+<small style="color:var(--mute)">Pengguna komputer boleh terus <b>seret butang "Geng Pekan Tools"</b> ke bar penanda buku. Pada phone, guna cara salin di bawah.</small>
+</div>
+
+<div class="tabs" role="tablist" id="osTabs">
+<button role="tab" aria-selected="true" data-p="pc">Komputer (Chrome / Edge)</button>
+<button role="tab" aria-selected="false" data-p="and">Android (Chrome)</button>
+<button role="tab" aria-selected="false" data-p="ios">iPhone / iPad (Safari)</button>
+</div>
+
+<div class="card pane on" id="pc">
+<ol>
+<li>Tekan <b>Ctrl+Shift+B</b> untuk tunjuk bar penanda buku.</li>
+<li><b>Cara mudah:</b> seret butang "Geng Pekan Tools" di atas ke bar itu.</li>
+<li><b>Cara salin:</b> klik kanan bar, pilih <b>Add page / Tambah halaman</b>. Letak nama <i>Geng Pekan</i>, tampal kod tadi dalam ruang <b>URL</b>, kemudian simpan.</li>
+</ol>
+</div>
+
+<div class="card pane" id="and">
+<ol>
+<li>Salin kod bookmarklet dengan butang di atas.</li>
+<li>Buka Chrome, pergi ke mana-mana laman, tekan menu <b>⋮</b> kemudian <b>☆ Tambah penanda buku</b>.</li>
+<li>Buka <b>⋮ → Penanda buku</b>, tekan <b>⋮</b> pada penanda buku tadi, pilih <b>Edit</b>.</li>
+<li>Tukar nama kepada <i>Geng Pekan</i>. Dalam ruang <b>URL</b>, padam semua dan <b>tampal kod</b>. Simpan.</li>
+</ol>
+<div class="note">Chrome Android tak boleh tekan bookmarklet dari menu. Cara jalankan ada di bahagian 2.</div>
+</div>
+
+<div class="card pane" id="ios">
+<ol>
+<li>Salin kod bookmarklet dengan butang di atas.</li>
+<li>Dalam Safari, tekan butang <b>Kongsi</b> kemudian <b>Tambah Penanda Buku</b>. Simpan.</li>
+<li>Buka <b>Penanda Buku</b>, tekan lama pada penanda buku itu dan pilih <b>Edit</b>.</li>
+<li>Tukar nama kepada <i>Geng Pekan</i>. Padam alamat, <b>tampal kod</b> dan simpan.</li>
+</ol>
+</div>
+</section>
+
+<section id="guna">
+<h2>2. Cara guna</h2>
+<ol>
+<li>Buka game di <b>gengpekan.appcademy.app</b> dan log masuk seperti biasa.</li>
+<li>Jalankan bookmarklet:
+<ul>
+<li><b>Komputer:</b> klik penanda buku <i>Geng Pekan</i>.</li>
+<li><b>Android:</b> taip <b>Geng Pekan</b> dalam bar alamat Chrome, kemudian pilih penanda buku dalam cadangan (jangan tekan Enter).</li>
+<li><b>iPhone / iPad:</b> buka <b>Penanda Buku</b> dan tekan <i>Geng Pekan</i>.</li>
+</ul></li>
+<li>Tetingkap bot muncul di atas game. Anda boleh:
+<ul>
+<li><b>Seret</b> bar atas untuk alih tetingkap.</li>
+<li>Tekan <b>⤢</b> untuk tukar saiz (kecil, sederhana, besar), atau seret bucu hijau bawah kanan.</li>
+<li>Tekan <b>◐</b> untuk lutsinar (100, 80, 60, 40 peratus).</li>
+<li>Tekan <b>–</b> untuk kecilkan, <b>×</b> untuk sembunyi (bot terus jalan). Klik penanda buku lagi untuk buka semula.</li>
+</ul></li>
+<li>Pilih fungsi dalam tab <b>Bot</b>, kemudian hidupkan bot.</li>
+</ol>
+<div class="note">Bila anda <b>refresh atau tutup tab game</b>, bot berhenti. Jalankan bookmarklet semula.</div>
+<div class="note warn"><b>Risiko:</b> bot mengubah data akaun dan main automatik. Ia mungkin melanggar peraturan game dan akaun boleh disekat atau save rosak. Buat <b>sandaran save</b> dulu, dan jangan jalankan bookmarklet di laman lain.</div>
+</section>
+
+<section id="fungsi">
+<h2>3. Percuma vs Pro</h2>
+<p>Fungsi Pro dibuka dengan <b>kunci lesen</b>: buka tetingkap bot, pergi ke tab <b>Lesen</b> dan tampal kunci.</p>
+<div class="filter" id="flt">
+<button aria-pressed="true" data-f="all">Semua</button>
+<button aria-pressed="false" data-f="f">Percuma sahaja</button>
+<button aria-pressed="false" data-f="p">Pro sahaja</button>
+</div>
+<div class="card tw" style="padding:0">
+<table id="tbl">
+<thead><tr><th>Fungsi</th><th style="width:110px">Status</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Tab Bot: memancing</td></tr>
+<tr data-t="f"><td>Auto SENTAP<small>Klik SENTAP bila muncul.</small></td><td><span class="badge f">PERCUMA</span></td></tr>
+<tr data-t="f"><td>Auto SAUK<small>Tekan F dan klik butang SAUK!.</small></td><td><span class="badge f">PERCUMA</span></td></tr>
+<tr data-t="f"><td>Mod DASAR</td><td><span class="badge f">PERCUMA</span></td></tr>
+<tr data-t="f"><td>Mod TUNDA (trolling)<small>Klik SAMBAR JORAN! dan gulung.</small></td><td><span class="badge f">PERCUMA</span></td></tr>
+<tr data-t="p"><td>Auto HENTAK</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto TUNDUK</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto CANTIK</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto TEGANG / LEPAS</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto tekan ← / → (A / D)</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto turunkan tali</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto simpan / lepaskan ikan</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Mod LONTAR (casting)</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Mod JIGGING<small>Termasuk auto SENTAP semasa jigging.</small></td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Mod PELAMPUNG</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Mod APOLLO</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Mod BUBU<small>Bubu Ketam: pasang, tunggu, angkat, Siap.</small></td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>DUEL PANCING<small>Klik Cari Lawan dan Duel Lagi sendiri, guna mod Dasar.</small></td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Minyak sentiasa penuh<small>Rider, laut, tebas.</small></td><td><span class="badge p">PRO</span></td></tr>
+
+<tr class="grp"><td colspan="2">Tab Save: edit data</td></tr>
+<tr data-t="f"><td>Umpan<small>Percuma: maksimum 10 setiap jenis. Pro: tanpa had.</small></td><td><span class="badge f">PERCUMA</span> <span class="badge p">HAD</span></td></tr>
+<tr data-t="f"><td>Gold<small>Percuma: maksimum 10,000 dan 3 kali tambah. Pro: tanpa had.</small></td><td><span class="badge f">PERCUMA</span> <span class="badge p">HAD</span></td></tr>
+<tr data-t="p"><td>Buka semua motor dan gelaran</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Maks semua bengkel joran dan kekili</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Lengkapkan misi dan musim litar</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Tamatkan cerita</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Set bintang dan XP rider</td><td><span class="badge p">PRO</span></td></tr>
+
+<tr class="grp"><td colspan="2">Tab Peti dan Akuarium</td></tr>
+<tr data-t="p"><td>Tambah ikan ke peti, maks saiz dan kilau</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Lengkapkan Buku Tangkapan</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Isi, maks dan kosongkan tangki</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto makan semua ikan akuarium</td><td><span class="badge p">PRO</span></td></tr>
+<tr data-t="p"><td>Auto cuci akuarium</td><td><span class="badge p">PRO</span></td></tr>
+
+<tr class="grp"><td colspan="2">Tab Lain</td></tr>
+<tr data-t="f"><td>Auto shutdown PC / laptop<small>Muat turun fail pemasa .bat / .sh, buka sekali dan sistem komputer yang jalankan timer.</small></td><td><span class="badge f">PERCUMA</span></td></tr>
+<tr data-t="p"><td>SURI</td><td><span class="badge p">PRO</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">Tab <b>Laga</b> (ikan laga, ringkasan) sudah dibuang dalam versi ini.</div>
+</section>
+
+<section id="kemaskini">
+<h2>4. Kemaskini bookmarklet</h2>
+<p>Kod bookmarklet menunjuk ke satu versi tertentu <code>app.js</code> (ID panjang selepas <b>@</b>). Bila ada versi baru, <b>ID itu perlu ditukar</b>. Bookmarklet lama terus guna versi lama.</p>
+<ol>
+<li>Dapatkan kod bookmarklet baru (atau ID commit terbaru).</li>
+<li>Edit penanda buku <i>Geng Pekan</i> dan ganti URL lama dengan kod baru.</li>
+<li><b>Refresh tab game</b>, kemudian klik bookmarklet.</li>
+</ol>
+</section>
+
+<section id="masalah">
+<h2>5. Masalah biasa</h2>
+<div class="card">
+<ul>
+<li><b>Tiada apa-apa berlaku bila klik:</b> pastikan anda berada di tab game, bukan tab kosong. Cuba refresh dan jalankan semula.</li>
+<li><b>Ciri baru tak muncul:</b> penanda buku masih guna ID lama. Tukar kepada kod terkini dan refresh tab game.</li>
+<li><b>Android: tekan penanda buku tak jalan:</b> taip nama penanda buku dalam bar alamat dan pilih dari cadangan.</li>
+<li><b>Butang Pro berkunci:</b> masukkan kunci di tab <b>Lesen</b>.</li>
+<li><b>Shutdown tak berlaku:</b> fail .bat / .sh yang dimuat turun mesti dibuka sekali. Cuba 1 minit dahulu.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="w">Geng Pekan Tools (versi bookmarklet). Guna atas risiko sendiri.</div></footer>
+
+<script>
+(function(){
+  var COMMIT="0e86ba43ca47be850acaa9cdfce9390d2759fc48";
+  var code="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Gediknya/gpbot@"+COMMIT+"/app.js';document.body.appendChild(s)})()";
+  document.getElementById("bmCode").textContent=code;
+  var a=document.getElementById("drag");a.setAttribute("href",code);
+  a.addEventListener("click",function(e){e.preventDefault();alert("Jangan klik di sini. Seret butang ini ke bar penanda buku, atau guna Salin kod.")});
+  var cp=document.getElementById("cp");
+  cp.addEventListener("click",function(){
+    function ok(){cp.textContent="Disalin!";setTimeout(function(){cp.textContent="Salin kod"},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok,fb)}else fb();
+    function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById("bmCode"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){cp.textContent="Tekan lama kod di atas"}}
+  });
+  var tabs=document.querySelectorAll("#osTabs button");
+  tabs.forEach(function(b){b.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    ["pc","and","ios"].forEach(function(id){document.getElementById(id).classList.toggle("on",id===b.dataset.p)});
+  })});
+  var fl=document.querySelectorAll("#flt button");
+  fl.forEach(function(b){b.addEventListener("click",function(){
+    fl.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    var f=b.dataset.f;
+    document.querySelectorAll("#tbl tbody tr").forEach(function(r){
+      if(r.classList.contains("grp")){r.hidden=false;return}
+      r.hidden=!(f==="all"||r.dataset.t===f);
+    });
+    document.querySelectorAll("#tbl tr.grp").forEach(function(g){
+      var n=g.nextElementSibling,any=false;
+      while(n&&!n.classList.contains("grp")){if(!n.hidden)any=true;n=n.nextElementSibling}
+      g.hidden=!any;
+    });
+  })});
+  var root=document.documentElement,tm=document.getElementById("tm");
+  tm.addEventListener("click",function(){
+    var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    root.dataset.theme=dark?"light":"dark";
+  });
+})();
+</script>
+</body>
+</html>
